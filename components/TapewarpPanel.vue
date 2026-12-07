@@ -4,8 +4,10 @@ import SpeedControl from './SpeedControl.vue';
 import ABLoop from './ABLoop.vue';
 import SavedLoops from './SavedLoops.vue';
 import { useVideoController } from '../composables/useVideoController';
+import { useProgressBarOverlay } from '../composables/useProgressBarOverlay';
 
 const ctrl = useVideoController();
+useProgressBarOverlay(ctrl.pointA, ctrl.pointB, ctrl.video);
 
 function findVideo(): HTMLVideoElement | null {
   return document.querySelector<HTMLVideoElement>('video.html5-main-video') ??
