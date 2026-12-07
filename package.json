@@ -1,0 +1,34 @@
+{
+  "name": "tapewarp",
+  "version": "1.0.0",
+  "description": "Slow down and loop sections of YouTube videos",
+  "private": true,
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "postinstall": "wxt prepare",
+    "zip": "wxt zip",
+    "compile": "vue-tsc --noEmit",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "soundtouchjs": "^0.3.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@wxt-dev/module-vue": "^1.0.3",
+    "husky": "^9.1.7",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.4.0",
+    "vue-tsc": "^2.0.0",
+    "wxt": "^0.19.0"
+  },
+  "overrides": {
+    "vite": "^6.0.0"
+  }
+}
