@@ -32,9 +32,11 @@ function formatTime(seconds: number): string {
 
 <template>
   <div class="tw-section">
-    <span class="tw-label tw-mb-2 block">Saved Loops</span>
+    <div class="tw-section-head">
+      <span class="tw-section-label">Saved Loops</span>
+    </div>
 
-    <div v-if="loops.length === 0" class="tw-empty">No saved loops for this video.</div>
+    <div v-if="loops.length === 0" class="tw-empty-state">No saved loops for this video.</div>
 
     <div v-else class="tw-loop-list">
       <div
@@ -42,27 +44,31 @@ function formatTime(seconds: number): string {
         :key="loop.id"
         class="tw-loop-item"
       >
-        <button class="tw-loop-name" @click="emit('load', loop)">
-          {{ loop.name }}
+        <button class="tw-loop-load" @click="emit('load', loop)">
+          <span class="tw-loop-name-txt">{{ loop.name }}</span>
           <span class="tw-loop-meta">
             {{ formatTime(loop.pointA) }} – {{ formatTime(loop.pointB) }}
             · {{ loop.rate.toFixed(2) }}×
           </span>
         </button>
-        <button class="tw-btn-delete" @click="emit('delete', loop.id)">×</button>
+        <button class="tw-loop-del" @click="emit('delete', loop.id)" title="Delete loop">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="tw-save-row tw-mt-2">
+    <div class="tw-save-row">
       <input
         v-model="newName"
         class="tw-input"
-        placeholder="Loop name…"
+        placeholder="Name this loop…"
         maxlength="40"
         @keydown.enter="onSave"
       />
       <button
-        class="tw-btn-save"
+        class="tw-save-btn"
         :disabled="!canSave"
         @click="onSave"
       >

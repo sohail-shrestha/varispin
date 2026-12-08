@@ -19,47 +19,50 @@ const emit = defineEmits<{
 
 <template>
   <div class="tw-section">
-    <div class="tw-row tw-mb-2">
-      <span class="tw-label">A/B Loop</span>
+    <!-- Section header: label + loop toggle chip -->
+    <div class="tw-section-head">
+      <span class="tw-section-label">A/B Loop</span>
       <button
-        class="tw-btn-loop"
-        :class="{ 'tw-btn-loop-on': looping }"
+        class="tw-loop-btn"
+        :class="{ 'tw-loop-btn-on': looping }"
         :disabled="!canLoop"
         @click="emit('toggleLoop')"
       >
-        {{ looping ? 'Loop ON' : 'Loop OFF' }}
+        ↻ {{ looping ? 'ON' : 'OFF' }}
       </button>
     </div>
 
+    <!-- Point rows: grid 32px 40px 1fr 40px -->
     <div class="tw-ab-grid">
       <!-- Point A -->
       <div class="tw-point-row">
-        <button class="tw-btn-set" @click="emit('setA')">Set A</button>
-        <button class="tw-btn-nudge" @click="emit('nudgeA', -0.1)">−0.1</button>
+        <button class="tw-ab-btn tw-ab-btn-a" @click="emit('setA')" title="Set point A">A</button>
+        <button class="tw-nudge" @click="emit('nudgeA', -0.1)">−0.1</button>
         <span class="tw-time">{{ formattedA }}</span>
-        <button class="tw-btn-nudge" @click="emit('nudgeA', 0.1)">+0.1</button>
+        <button class="tw-nudge" @click="emit('nudgeA', 0.1)">+0.1</button>
       </div>
 
       <!-- Point B -->
       <div class="tw-point-row">
-        <button class="tw-btn-set" @click="emit('setB')">Set B</button>
-        <button class="tw-btn-nudge" @click="emit('nudgeB', -0.1)">−0.1</button>
+        <button class="tw-ab-btn tw-ab-btn-b" @click="emit('setB')" title="Set point B">B</button>
+        <button class="tw-nudge" @click="emit('nudgeB', -0.1)">−0.1</button>
         <span class="tw-time">{{ formattedB }}</span>
-        <button class="tw-btn-nudge" @click="emit('nudgeB', 0.1)">+0.1</button>
+        <button class="tw-nudge" @click="emit('nudgeB', 0.1)">+0.1</button>
       </div>
     </div>
 
-    <label class="tw-toggle-label tw-mt-2">
+    <!-- Pre-roll Material switch -->
+    <label class="tw-switch-row">
       <input
         type="checkbox"
         :checked="preroll"
         class="tw-sr-only"
         @change="emit('togglePreroll')"
       />
-      <span class="tw-toggle-track" :class="{ 'tw-toggle-on': preroll }">
-        <span class="tw-toggle-thumb" />
+      <span class="tw-switch" :class="{ 'tw-switch-on': preroll }">
+        <span class="tw-switch-knob" />
       </span>
-      <span class="tw-toggle-text">1-second pre-roll</span>
+      <span class="tw-switch-label">Pre-roll</span>
     </label>
   </div>
 </template>

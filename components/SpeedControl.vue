@@ -42,24 +42,29 @@ function step(delta: number): void {
 function isActive(r: number): boolean {
   return Math.abs(props.rate - r) < 0.005;
 }
+
+const sliderBg = computed(() => {
+  const f = ((pct.value + 50) / 100) * 100;
+  return `linear-gradient(to right,#93B4FF 0%,#93B4FF ${f}%,#2A2A3A ${f}%,#2A2A3A 100%)`;
+});
 </script>
 
 <template>
   <div class="tw-section">
-    <!-- Header row: label, step buttons, value, semitone badge -->
-    <div class="tw-row tw-mb-2">
-      <span class="tw-label">Speed</span>
-      <button class="tw-btn-step" @click="step(-5)" title="−5%">−5%</button>
-      <span class="tw-value tw-speed-val">{{ displayPct }}</span>
-      <button class="tw-btn-step" @click="step(5)" title="+5%">+5%</button>
-      <span v-if="varispeed" class="tw-badge">
+    <!-- Section header: label (flex:1) + step buttons flanking value + semitone pill -->
+    <div class="tw-section-head">
+      <span class="tw-section-label">Speed</span>
+      <button class="tw-step-btn" @click="step(-5)" title="−5%">−5%</button>
+      <span class="tw-speed-val">{{ displayPct }}</span>
+      <button class="tw-step-btn" @click="step(5)" title="+5%">+5%</button>
+      <span v-if="varispeed" class="tw-st-chip">
         {{ semitones > 0 ? '+' : '' }}{{ semitones.toFixed(1) }} st
       </span>
     </div>
 
-    <!-- Slider: -50 to +50 (percentage) -->
-    <div class="tw-slider-wrap">
-      <span class="tw-slider-tick">−50%</span>
+    <!-- Slider with gradient fill and end-cap ticks -->
+    <div class="tw-slider-row">
+      <span class="tw-tick">−50%</span>
       <input
         type="range"
         min="-50"
@@ -67,37 +72,37 @@ function isActive(r: number): boolean {
         step="1"
         :value="pct"
         class="tw-slider"
+        :style="{ background: sliderBg }"
         @input="onSlider"
       />
-      <span class="tw-slider-tick tw-slider-tick-right">+50%</span>
+      <span class="tw-tick">+50%</span>
     </div>
 
-    <!-- Presets + varispeed toggle -->
-    <div class="tw-row tw-mt-2 tw-gap-1">
+    <!-- Preset pill chips -->
+    <div class="tw-chips-row">
       <button
         v-for="[label, r] in PRESETS"
         :key="label"
-        class="tw-btn-preset"
-        :class="{ 'tw-btn-active': isActive(r) }"
+        class="tw-chip"
+        :class="{ 'tw-chip-active': isActive(r) }"
         @click="emit('update:rate', r)"
       >
         {{ label }}
       </button>
-
-      <div class="tw-flex-spacer" />
-
-      <label class="tw-toggle-label">
-        <input
-          type="checkbox"
-          :checked="varispeed"
-          class="tw-sr-only"
-          @change="emit('update:varispeed', ($event.target as HTMLInputElement).checked)"
-        />
-        <span class="tw-toggle-track" :class="{ 'tw-toggle-on': varispeed }">
-          <span class="tw-toggle-thumb" />
-        </span>
-        <span class="tw-toggle-text">Varispeed</span>
-      </label>
     </div>
+
+    <!-- Varispeed Material switch -->
+    <label class="tw-switch-row">
+      <input
+        type="checkbox"
+        :checked="varispeed"
+        class="tw-sr-only"
+        @change="emit('update:varispeed', ($event.target as HTMLInputElement).checked)"
+      />
+      <span class="tw-switch" :class="{ 'tw-switch-on': varispeed }">
+        <span class="tw-switch-knob" />
+      </span>
+      <span class="tw-switch-label">Varispeed</span>
+    </label>
   </div>
 </template>
